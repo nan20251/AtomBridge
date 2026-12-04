@@ -11,7 +11,9 @@
 | 依赖说明 `environment.md` | ✅ | 完整版本表 |
 | 指标汇总 `results/RESULTS.md`、`all_scorers_*.csv`、`*_per_target.csv` | ✅ | 可直接复核 |
 | 逐位姿分数 `results/scores/`、`results/*_scores.csv` | ❌ | 合计约 21 MB，按第 5 步自行生成 |
-| 训练/评估数据 `data/` | ❌ | 约 21 GB（DIPS-Plus + FoldBench），见第 2 步 |
+| 训练缓存 `data/{index,manifests,pose_cache,perturbation_cache}` | 📦 Release | [`train-cache-v1`](https://github.com/nan20251/AtomBridge/releases/tag/train-cache-v1)，510 MB，解压即训 |
+| 评估集 `data/foldbench/` | 📦 Release | [`foldbench-data-v1`](https://github.com/nan20251/AtomBridge/releases/tag/foldbench-data-v1)，1.2 GB |
+| 原始结构 `data/dips/pdbs` | ❌ | 8.7 GB，仅重建缓存时需要，来自 [Zenodo](https://zenodo.org/uploads/13881778) |
 | 权重 `weights/` | ❌ | 由第 4 步训练得到，约 16 MB |
 | 运行产物 `outputs/`、`logs/` | ❌ | 可再生产物 |
 
@@ -68,6 +70,7 @@ AtomBridge/
 │   ├── foldbench/                评估测试集（231 靶标 × 200 位姿，5.5 GB）
 │   └── manifests/train_samples.csv   训练样本清单（33,481 行，相对路径）
 ├── results/                      打分器指标汇总与逐靶标结果（见 results/RESULTS.md）
+├── docs/meeting_v9_v10_v11.md    v9 / v10 / v11 对比与结果（组会用）
 ├── weights/  outputs/  logs/
 ```
 
@@ -138,19 +141,31 @@ PYTHONPATH=. python tests/self_check.py
 数据不随仓库发布（约 21 GB，见开头「仓库包含什么」）。代码与数据目录无耦合：
 放哪里都行，用参数指过去。所有数据以「成对 PDB」组织：A = 受体，B = 配体。
 
-### 2.1 训练集：DIPS-Plus（需自行准备）
+### 2.1 训练集：DIPS-Plus
 
-训练所需的文件如下（建好第 3 步后可跳过该步，直接从第 4 步开始）：
+训练所需的文件如下：
 
 ```
-data/dips/pdbs/<子目录>/<pair>_{A,B}.pdb   66,962 个 PDB（8.7 GB）
+data/dips/pdbs/<子目录>/<pair>_{A,B}.pdb   66,962 个 PDB（8.7 GB，仅重建缓存时需要）
 data/index/train.pkl                       26,785 对
 data/index/valid.pkl                        6,696 对
 data/pose_cache/                           已建好的姿态张量（24,632 / 6,150）
 data/perturbation_cache/                   已生成的扰动负例（17,037 / 4,267）
 ```
 
-也就是说 **第 3 步可以直接跳过**，从第 4 步开始训练。
+**最快路径：下载训练缓存 Release**（510 MB），解压即训，不用碰 Zenodo：
+
+```bash
+# https://github.com/nan20251/AtomBridge/releases/tag/train-cache-v1
+tar xzf train-cache.tar.gz -C /path/to/AtomBridge
+# 得到 data/index、data/manifests、data/pose_cache、data/perturbation_cache
+
+# 校验（期望 4f14cdabb9b97114cfabfec50d97488aef2bd4252aa9be45931cfc52cf3595e1）
+sha256sum train-cache.tar.gz
+```
+
+`scripts/train.py` 只读 `pose_cache` 与 `perturbation_cache`，所以这份缓存足够从第 4 步
+直接开训，**第 3 步整步可以跳过**。原始结构 `data/dips/pdbs` 不在包内，只有重建缓存时才需要。
 
 若要从原始数据重建：DIPS-Plus 的 `.dill` 复合物上游记录是
 
@@ -181,7 +196,21 @@ https://zenodo.org/uploads/13881778
 decoy 自己生成也可以：先用 ZDOCK 对每个靶标跑对接，再算每个位姿的 DockQ，
 只要最终满足上表的命名即可。文件夹位置随意，建清单时用参数指定。
 
-**本工作使用的评估子集**（231 靶标 × 前 200 个 decoy，约 5 GB）不随仓库发布，布局如下：
+**本工作使用的评估子集**（231 靶标 × 前 200 个 decoy，原始 5.5 GB）**不放进 git 历史**，
+以压缩包形式发布在本仓库的 Release 附件里：
+
+```bash
+# 1. 从 Release 下载 foldbench.tar.gz（约 1.2 GB）
+#    https://github.com/nan20251/AtomBridge/releases
+
+# 2. 校验（期望 ebb67a29e9e38e93fee70d001703d6f2b2493a1baf9d351346cb2d69edad2676）
+sha256sum foldbench.tar.gz
+
+# 3. 解压到项目根目录，会得到 data/foldbench/{receptors,decoys,dockq}
+tar xzf foldbench.tar.gz -C /path/to/AtomBridge/data
+```
+
+解压后布局如下（231 个受体、46,200 个位姿、231 个 DockQ 表）：
 
 ```
 data/foldbench/
