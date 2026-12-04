@@ -1,0 +1,8 @@
+rank,scorer,slug,file,靶标数,SR@1,SR@5,SR@10,SR@50,SR@100,Top-1 DockQ
+1,BioScore,bioscore,scores/ppibench/bioscore.csv,77,0.9351,1.0,1.0,1.0,1.0,0.8579
+2,碰撞（−overlap）,clash,scores/ppibench/clash.csv,77,0.8052,1.0,1.0,1.0,1.0,0.6658
+3,AtomBridge τ-pool,v11,scores/ppibench/v11.csv,77,0.7922,0.8831,0.8961,0.8961,0.8961,0.6544
+4,v10（形状特征）,v10,scores/ppibench/v10.csv,77,0.7662,0.8961,0.8961,0.8961,0.8961,0.5564
+5,V9,v9,scores/ppibench/v9.csv,77,0.7532,0.8831,0.8961,0.8961,0.8961,0.5692
+6,AtomBridge 只用天然结构,v11_native_only,scores/ppibench/v11_native_only.csv,77,0.7273,0.8701,0.8961,0.8961,0.8961,0.5418
+7,统计势（DFIRE 形式）,statpot,scores/ppibench/statpot.csv,77,0.4805,0.9221,0.987,1.0,1.0,0.2714

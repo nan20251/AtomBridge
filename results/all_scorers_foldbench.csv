@@ -1,0 +1,18 @@
+rank,scorer,slug,file,靶标数,SR@1,SR@5,SR@10,SR@50,SR@100,Top-1 DockQ
+1,V9 + 碰撞惩罚（折外）,v9_plus_clash,scores/foldbench/v9_plus_clash.csv,231,0.8485,0.9091,0.9351,0.9697,0.9913,0.8098
+2,ZDOCK 原始分,zdock,scores/foldbench/zdock.csv,231,0.8139,0.8788,0.9221,0.9654,0.987,0.7861
+3,BioScore（官方权重）,bioscore,scores/foldbench/bioscore.csv,231,0.7965,0.8961,0.9307,0.9697,0.9827,0.7564
+4,AtomBridge τ-pool,v11,scores/foldbench/v11.csv,231,0.7273,0.8485,0.8788,0.9524,0.987,0.6687
+5,AtomBridge e_cap,v11_ecap,scores/foldbench/v11_ecap.csv,231,0.71,0.8355,0.8701,0.9307,0.9784,0.6665
+6,AtomBridge 只用天然结构,v11_native_only,scores/foldbench/v11_native_only.csv,231,0.71,0.8442,0.8788,0.9307,0.9957,0.655
+7,atom 头 × 原子距离,atom_head_atomdist,scores/foldbench/atom_head_atomdist.csv,231,0.7013,0.8268,0.8658,0.9264,0.9827,0.6555
+8,atom × 原子（log_sump）,atom_atom_logsump,scores/foldbench/atom_atom_logsump.csv,231,0.6753,0.8225,0.8658,0.9351,0.9784,0.6311
+9,接触对数（n_edge）,contacts,scores/foldbench/contacts.csv,231,0.6753,0.8268,0.8571,0.9307,0.9784,0.6296
+10,V9 头 × 原子距离,v9_head_atomdist,scores/foldbench/v9_head_atomdist.csv,231,0.658,0.8225,0.8571,0.9307,0.974,0.6048
+11,V9 × Cβ（e_cap）,v9_ecap,scores/foldbench/v9_ecap.csv,231,0.6537,0.8182,0.8658,0.9437,0.987,0.5954
+12,atom 头 × Cβ,atom_head_cb,scores/foldbench/atom_head_cb.csv,231,0.6537,0.8225,0.8745,0.9437,0.987,0.5946
+13,V9 + PPI 微调,v9_ppi_ft,scores/foldbench/v9_ppi_ft.csv,231,0.6494,0.8225,0.8745,0.9394,0.987,0.592
+14,统计势（DFIRE 形式）,statpot,scores/foldbench/statpot.csv,231,0.3247,0.5152,0.6104,0.7965,0.9221,0.3094
+15,静电势 Φ_i·Φ_j,electro,scores/foldbench/electro.csv,231,0.1429,0.2814,0.4069,0.7186,0.7879,0.1228
+16,库仑（屏蔽库仑能）,coulomb,scores/foldbench/coulomb.csv,231,0.1082,0.1688,0.2165,0.381,0.5541,0.1127
+17,V9 × Cβ（e_iface）,v9_iface,scores/foldbench/v9_iface.csv,231,0.0346,0.1126,0.2121,0.6017,0.7835,0.0456

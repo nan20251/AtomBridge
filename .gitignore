@@ -1,0 +1,24 @@
+# 数据（约 21 GB）
+data/
+
+# 权重与运行产物
+weights/
+outputs/
+logs/
+
+# 逐位姿分数（合计约 21 MB，可重新生成）
+results/scores/
+results/foldbench_scores.csv
+results/foldbench_scores_native_only.csv
+results/ppibench_scores.csv
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
